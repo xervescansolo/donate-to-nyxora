@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support my work</title>
+<style>
+  :root {
+    --bg: #14110f;
+    --card: #1e1a17;
+    --text: #f3ece2;
+    --muted: #a89d8e;
+    --btc: #f7931a;
+    --line: #36302a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  .box {
+    width: 100%;
+    max-width: 440px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px 24px;
+  }
+  h1 { margin: 0 0 8px; font-size: 1.6rem; line-height: 1.25; }
+  p { margin: 0 0 20px; color: var(--muted); line-height: 1.6; }
+  .addr {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: var(--bg);
+    border: 1px dashed var(--btc);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: .85rem;
+    word-break: break-all;
+    user-select: all;
+  }
+  button {
+    margin-top: 14px;
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--btc);
+    color: #1a1006;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  button:hover { filter: brightness(1.08); }
+  button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  .note { margin: 14px 0 0; font-size: .8rem; }
+</style>
+</head>
+<body>
+  <main class="box">
+    <h1>Enjoy my work? Support it with Bitcoin.</h1>
+    <p>If you're interested in donating, send Bitcoin to the wallet address below. Every bit helps, and it's completely optional.</p>
+
+    <code class="addr" id="wallet">bc1q4mzjm4e9v5nygqcgrnpaxq52fvmjphncphvv2g</code>
+    <button id="copy" type="button">Copy wallet address</button>
+
+    <p class="note">Only send Bitcoin (BTC) to this address.</p>
+  </main>
+
+<script>
+  const btn = document.getElementById('copy');
+  btn.addEventListener('click', async () => {
+    const text = document.getElementById('wallet').textContent.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      const r = document.createRange();
+      r.selectNodeContents(document.getElementById('wallet'));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      document.execCommand('copy');
+    }
+    btn.textContent = 'Copied';
+    setTimeout(() => btn.textContent = 'Copy wallet address', 1800);
+  });
+</script>
+</body>
+</html>
